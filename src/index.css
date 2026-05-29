@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Sinhala:wght@400;500;700&family=Noto+Serif+Sinhala:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Sinhala", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cinzel", "Noto Serif Sinhala", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  :root, :root[data-theme="dark"] {
+    --bg-main: #050508;
+    --text-main: #e2e8f0;
+    --text-muted: #9ca3af;
+    --bg-card: #09090f;
+    --border-card: #21162c;
+    --bg-hover: rgba(15, 23, 42, 0.5);
+    
+    --accent-bg: #2a1329;
+    --accent-text: #f43f5e;
+    --accent-border: rgba(244, 63, 94, 0.3);
+    --accent-shadow: 0 0 10px rgba(244, 63, 94, 0.1);
+    --accent-bg-hover: #3c1328;
+    
+    --accent-bg-violet: #1b1c3d;
+    --accent-text-violet: #a78bfa;
+    --accent-border-violet: rgba(139, 92, 246, 0.3);
+    --accent-shadow-violet: 0 0 10px rgba(139, 92, 246, 0.1);
+    --accent-bg-violet-hover: rgba(27, 28, 61, 0.5);
+
+    --accent-bg-red: #220c0c;
+    --accent-text-red: #ef4444;
+    --accent-border-red: rgba(239, 68, 68, 0.3);
+    --accent-bg-red-hover: rgba(34, 12, 12, 0.5);
+
+    --accent-bg-blue: #212135;
+    --accent-text-blue: #60a5fa;
+    --accent-border-blue: rgba(59, 130, 246, 0.3);
+
+    --header-bg: rgba(6, 6, 12, 0.9);
+    --header-border: #25152a;
+    
+    --scrollbar-track: #09090e;
+    --scrollbar-thumb: #1c1c2a;
+    --scrollbar-hover: #2e1026;
+  }
+
+  :root[data-theme="light"] {
+    --bg-main: #FDFBFA;
+    --text-main: #1C1919;
+    --text-muted: #736B66;
+    --bg-card: #FFFFFF;
+    --border-card: #EBE5E0;
+    --bg-hover: #F5EFEB;
+    
+    --accent-bg: #FCF0F2;
+    --accent-text: #962035;
+    --accent-border: rgba(150, 32, 53, 0.25);
+    --accent-shadow: 0 0 15px rgba(150, 32, 53, 0.15);
+    --accent-bg-hover: #F8E1E5;
+    
+    --accent-bg-violet: #F4F1F7;
+    --accent-text-violet: #4B3363;
+    --accent-border-violet: rgba(75, 51, 99, 0.25);
+    --accent-shadow-violet: 0 0 15px rgba(75, 51, 99, 0.1);
+    --accent-bg-violet-hover: #EBE6F0;
+
+    --accent-bg-red: #FEF0F0;
+    --accent-text-red: #A82020;
+    --accent-border-red: rgba(168, 32, 32, 0.25);
+    --accent-bg-red-hover: #FCE1E1;
+
+    --accent-bg-blue: #F0F4F8;
+    --accent-text-blue: #325B84;
+    --accent-border-blue: rgba(50, 91, 132, 0.25);
+
+    --header-bg: rgba(253, 251, 250, 0.95);
+    --header-border: #EBE5E0;
+    
+    --scrollbar-track: #F5EFEB;
+    --scrollbar-thumb: #D1C8C0;
+    --scrollbar-hover: #B5ACA4;
+  }
+
+  :root[data-theme="reading"] {
+    --bg-main: #fdf6e3;
+    --text-main: #4a4036;
+    --text-muted: #8b7d6b;
+    --bg-card: #f5eedc;
+    --border-card: #e5d9c5;
+    --bg-hover: rgba(235, 222, 199, 0.5);
+    
+    --accent-bg: #f9ede3;
+    --accent-text: #b65a44;
+    --accent-border: rgba(182, 90, 68, 0.3);
+    --accent-shadow: 0 0 10px rgba(182, 90, 68, 0.1);
+    --accent-bg-hover: #f3e0cf;
+    
+    --accent-bg-violet: #f3ede9;
+    --accent-text-violet: #6c5a77;
+    --accent-border-violet: rgba(108, 90, 119, 0.3);
+    --accent-shadow-violet: 0 0 10px rgba(108, 90, 119, 0.1);
+    --accent-bg-violet-hover: #e8dedc;
+
+    --accent-bg-red: #f8e9e6;
+    --accent-text-red: #c04c4c;
+    --accent-border-red: rgba(192, 76, 76, 0.3);
+    --accent-bg-red-hover: #f0dbd4;
+
+    --accent-bg-blue: #eef2f5;
+    --accent-text-blue: #4a748c;
+    --accent-border-blue: rgba(74, 116, 140, 0.3);
+
+    --header-bg: rgba(253, 246, 227, 0.95);
+    --header-border: #e5d9c5;
+    
+    --scrollbar-track: #f5eedc;
+    --scrollbar-thumb: #cebfae;
+    --scrollbar-hover: #b8a38c;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Custom scrollbars that match the aesthetic */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+    border: 1px solid var(--border-card);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-hover);
+  }
+}
+
+.text-glow-rose {
+  text-shadow: 0 0 10px rgba(244, 63, 94, 0.4), 0 0 2px rgba(244, 63, 94, 0.8);
+}
+
+.text-glow-violet {
+  text-shadow: 0 0 10px rgba(139, 92, 246, 0.4), 0 0 2px rgba(139, 92, 246, 0.8);
+}
+
+.border-glow-rose {
+  box-shadow: 0 0 15px rgba(244, 63, 94, 0.15);
+}
+
+.shadow-gothic {
+  box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.9);
+}
+
+/* Page transit styles */
+.fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}

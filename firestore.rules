@@ -1,0 +1,74 @@
+rules_version = '2';
+
+// Noir Bloom — Firestore security rules.
+//
+// These rules (NOT the client JavaScript) are what actually protect your data.
+//
+// SETUP: replace ADMIN_UID below with the UID of your admin account.
+//   Firebase console -> Authentication -> Users -> copy your user's "User UID".
+//
+// Model:
+//   - Everyone can READ books, chapters, comments, and the profile.
+//   - Only the admin can create/edit/delete books, chapters, and the profile.
+//   - Any signed-in visitor (anonymous readers included) may:
+//       * create a comment, and
+//       * increment the reads/stars/views counters (and only those fields).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ⬇⬇⬇ REPLACE THIS with your admin account's UID ⬇⬇⬇
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == 'ADMIN_UID';
+    }
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // True when the write only changes the given counter fields (used so readers
+    // can bump reads/stars/views without being able to edit real content).
+    function onlyChanges(allowedFields) {
+      return request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(allowedFields);
+    }
+
+    // Author profile (single document at authorProfile/main)
+    match /authorProfile/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Books
+    match /books/{bookId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      // Admin may edit anything; readers may only bump reads/stars counters.
+      allow update: if isAdmin()
+        || (signedIn() && onlyChanges(['reads', 'stars']));
+
+      // Chapters (subcollection)
+      match /chapters/{chapterId} {
+        allow read: if true;
+        allow create, delete: if isAdmin();
+        // Admin may edit anything; readers may only bump the views counter.
+        allow update: if isAdmin()
+          || (signedIn() && onlyChanges(['views']));
+
+        // Comments (subcollection)
+        match /comments/{commentId} {
+          allow read: if true;
+          // Any signed-in visitor may leave a comment, with light validation.
+          allow create: if signedIn()
+            && request.resource.data.content is string
+            && request.resource.data.content.size() > 0
+            && request.resource.data.content.size() <= 500
+            && request.resource.data.authorName is string
+            && request.resource.data.authorName.size() <= 60;
+          // Only the admin can moderate (edit/delete) comments.
+          allow update, delete: if isAdmin();
+        }
+      }
+    }
+  }
+}
