@@ -9,6 +9,7 @@ import BookDetail from './components/BookDetail';
 import ChapterReader from './components/ChapterReader';
 import AuthorPanel from './components/AuthorPanel';
 import { Mail, Instagram, Twitter, Flame, Star, BookOpen, Feather } from 'lucide-react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 
 export default function App() {
   // Navigation & Tab States
@@ -275,6 +276,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-main)] text-[var(--text-main)] flex flex-col justify-between transition-colors duration-300">
+      <SpeedInsights />
 
       <Header
         currentTab={currentTab}
